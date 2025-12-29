@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button onclick="create()">Create Admin</button>
+
+<script>
+function create() {
+  fetch("http://localhost:5000/api/admin/create", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      username: "admin",
+      password: "admin123"
+    })
+  })
+  .then(r => r.json())
+  .then(console.log);
+}
+</script>
+</body>
+</html>
